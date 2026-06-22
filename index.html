@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tripadviser</title>
+    <!--My style sheet-->
+    <link rel="stylesheet" href="style.css">
+    <!--Font awesome CDN link-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!--My style sheet for fornt-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!--navbar-->
+    <div class="navbar">
+        <div class="navbar-s1">
+            <img src="./image/logo.png" alt="logo" class="navbar-s1__logo">
+            <h2 class="navbar-s1__title">Tripadviser</h2>
+        </div>
+        <div class="navbar-s2">
+            <h3 class="navbar-s2__plan"> <i class="fa-solid fa-comment" style="color: rgb(22, 22, 22);"></i>Plan with AI
+            </h3>
+            <h3 class="navbar-s2__discover"> Discover</h3>
+            <h3 class="navbar-s2__review">Review</h3>
+            <h3 class="navbar-s2__more">More</h3>
+            <h3 class="navbar-s2__menu"><i class="fa-solid fa-list-ul" style="color: rgb(22, 22, 22);"></i> </h3>
+            <h3 class="navbar-s2__lang"> <i class="fa-solid fa-globe" style="color: rgb(22, 22, 22);"></i><span
+                    class="navbar-s2__divider"></span>INR</h3>
+            <h3 class="navbar-s2__sign-in"> Sign in</h3>
+        </div>
+    </div>
+    <!--categories-->
+    <div class="categories">
+        <div class="categories__s1">
+            <input type="radio" id="Search" name="categories" checked>
+            <input type="radio" id="Things" name="categories">
+            <input type="radio" id="Hotels" name="categories">
+            <input type="radio" id="Restaurants" name="categories">
+            <input type="radio" id="Airport" name="categories">
+
+            <!-- Answers -->
+
+            <div id="Search-answer" class="answer">
+                <h1>Where to?</h1>
+            </div>
+
+            <div id="Things-answer" class="answer">
+                <h1>Do something fun</h1>
+            </div>
+
+            <div id="Hotels-answer" class="answer">
+                <h1>Stay somewhere great</h1>
+            </div>
+
+            <div id="Restaurants-answer" class="answer">
+                <h1>Find places to eat</h1>
+            </div>
+            <div id="Airport-answer" class="answer">
+                <h1>Get around easily</h1>
+            </div>
+        </div>
+
+        <!-- Options -->
+
+        <div class="options">
+            <label for="Search"> <i class="fa-solid fa-house" style="color: rgb(22, 22, 22);"></i>Search All</label>
+            <label for="Things"> <i class="fa-solid fa-camera" style="color: rgb(22, 22, 22);"></i>Things
+                todo</label>
+            <label for="Hotels"> <i class="fa-solid fa-bed" style="color: rgb(22, 22, 22);"></i>Hotels</label>
+            <label for="Restaurants"> <i class="fa-solid fa-utensils"
+                    style="color: rgb(22, 22, 22);"></i>Restaurants</label>
+            <label for="Airport"> <i class="fa-solid fa-car" style="color: rgb(22, 22, 22);"></i>Airport</label>
+        </div>
+    </div>
+    <div class="categories__search">
+        <i class="fa-solid fa-magnifying-glass" style="color: rgb(0, 0, 0);"></i>
+        <input placeholder="Place to go,things to do,hotels ...">
+        <p class="categories__b1">AskAI</p>
+        <p class="categories__b2">Search</p>
+
+    </div>
+    <!--banner-->
+    <div class="banner">
+        <div class="banner-image">
+            <img src="./image/banner1.jpg" alt="photo" class="slide slide1">
+            <h4>Eddie</h4>
+        </div>
+        <span class="banner-divider"></span>
+        <div class="banner-text">
+            <h2>Find things to do for everything you’re into</h2>
+            <p>Browse 400,000+ experiences and book with us</p>
+            <button class="banner-button">Book now</button>
+        </div>
+    </div>
+
+    <!--interest-->
+    <div class="interest">
+        <h1 class="interest-title">Find things to do by interest</h1>
+        <p>Whatever you're into, we've got it</p>
+        <div class="interest-container">
+            <div class="interest__cat">
+                <img src="./image/outdoor.jpg" alt="photo">
+                <h2>Outdoor</h2>
+            </div>
+            <div class="interest__cat">
+                <img src="./image/food.jpg" alt="photo">
+                <h2>Food</h2>
+            </div>
+            <div class="interest__cat">
+                <img src="./image/culture.jpg" alt="photo">
+                <h2>Culture</h2>
+            </div>
+            <div class="interest__cat">
+                <img src="./image/water.jpg" alt="photo">
+                <h2>Water</h2>
+            </div>
+        </div>
+    </div>
+    <!--chennai-->
+    <div class="chennai">
+
+        <div class="chennai-title">
+            <h1>Explore experiences near chennai</h1>
+            <p>Can’t-miss picks near you</p>
+        </div>
+        <div class="card-container">
+
+            <div class="card">
+
+                <img src="./image/ch5.jpg" alt="photo">
+                <button class="heart">♡</button>
+
+                <h3>Chennai tour in car with guide-winner of traveller's award</h3>
+
+                <div class="rating">
+                    <p> 4.3</p>
+                    <p class="star"> ★★★★ </p>
+                    <p>(82)</p>
+                </div>
+
+                <h4>From ₹2,500 per adult</h4>
+            </div>
+            <div class="card">
+
+                <img src="./image/ch2.jpg" alt="photo">
+                <button class="heart">♡</button>
+
+                <h3>Guided Bazaar Walk Through Vibrant Markets</h3>
+
+                <div class="rating">
+                    <p>4.1</p>
+                    <p class="star"> ★★★★ </p>
+                    <p>(75)</p>
+                </div>
+
+                <h4>From ₹1,999 per adult</h4>
+            </div>
+            <div class="card">
+
+                <img src="./image/ch6.jpg" alt="photo">
+                <button class="heart">♡</button>
+
+                <h3>Mahabalipuram Private tour from Chennai by car with guide</h3>
+                <div class="rating">
+                    <p>4.6</p>
+                    <p class="star"> ★★★★ </p>
+                    <p>(66)</p>
+                </div>
+
+                <h4>From ₹3,500 per adult</h4>
+            </div>
+            <div class="card">
+
+                <img src="./image/ch4.jpg" alt="photo">
+                <button class="heart">♡</button>
+
+                <h3>Guided Birding And Birding Photo Trip With Spot Scope</h3>
+
+
+                <div class="rating">
+                    <p>4.9</p>
+                    <p class="star"> ★★★★ </p>
+                    <p>(99)</p>
+                </div>
+
+                <h4>From ₹2,199 per adult</h4>
+            </div>
+        </div>
+    </div>
+    <!--donate-->
+    <div class="donate-container">
+        <div class="donate-image">
+            <img src="./image/dontate.jpg" alt="photo">
+        </div>
+        <div class="donate-text">
+            <div class="donate-title">
+                <img src="./image/logo.png" alt="logo" class="navbar-s1__logo">
+                <p>Tripadvisor Foundation</p>
+            </div>
+            <h2>Show some love to small businesses</h2>
+            <p>Donate to Kiva.org today to provide loans to local entrepreneurs and the Tripadvisor Foundation will
+                match it, up to $150,000 USD collectively. Terms apply.</p>
+            <button class="donate-button">Donate</button>
+        </div>
+    </div>
+    <!--footer-->
+    <div class="footer">
+
+        <div class="footer-one">
+            <div class="footer-one__s1">
+                <h3>About Globe Buddy</h3>
+
+                <P><a href="#">About Us</a></P>
+                <p><a href="#">Press</a></p>
+                <p><a href="#">Resources & Policies</a></p>
+                <p><a href="#">Careers</a></p>
+                <p><a href="#">Trust & Safety</a></p>
+                <p><a href="#">Contact Us</a></p>
+                <p><a href="#">Globe Buddy Blog</a></p>
+            </div>
+            <div class="footer-one__s2">
+                <h3>Explore</h3>
+
+                <p><a href="#">Write a Review</a></p>
+                <p><a href="#">Add a Place</a></p>
+                <p><a href="#">Join</a></p>
+                <p><a href="#">Travellers' Choice</a></p>
+                <p><a href="#">Help Centre</a></p>
+                <p><a href="#">Travel Stories</a></p>
+            </div>
+
+            <div class="footer-one__s3">
+                <h3>Do Business With Us</h3>
+
+                <p><a href="#">Owners & Tourism</a></p>
+                <p><a href="#">Business Advantage</a></p>
+                <p><a href="#">Sponsored Placements</a></p>
+                <p><a href="#">Advertise With Us</a></p>
+                <p><a href="#">Content API</a></p>
+
+                <br>
+
+                <h3>Get The App</h3>
+
+                <p><a href="#">iPhone App</a></p>
+                <p><a href="#">Android App</a></p>
+            </div>
+            <div class="footer-one__s4">
+                <h3>Tripadviser</h3>
+
+                <p>
+                    Book tours and attractions around the world with
+                    <a href="#">Tripadvisers</a>
+                </p>
+            </div>
+
+        </div>
+        <!-- Footer two -->
+         
+        <div class="footer-two">
+
+            <div class="footer-left">
+
+                <div class="footer-logo">
+
+
+
+                    <div class="footer-tripadviser">
+                        <img src="./image/logo.png" alt="Logo">
+                        <h4>© 2026 Tripadviser LLC All rights reserved.</h4>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">Terms of Use</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Cookie Policy</a>
+                        <a href="#">Cookie Consent</a>
+                        <a href="#">How the Site Works</a>
+                        <a href="#">Contact Us</a>
+                        <a href="#">Accessibility</a>
+                    </div>
+
+
+                </div>
+
+                <p class="footer-text">
+
+                    This website is for travellers around the world.
+                    Browse destinations, discover experiences and plan
+                    unforgettable journeys with Tripadviser.
+
+                </p>
+
+            </div>
+
+            <div class="footer-right">
+
+                <div class="footer-select">
+
+                    <select>
+                        <option>₹INR</option>
+                        <option>$USD</option>
+                        <option>€EUR</option>
+                        <option>¥YEN</option>
+                    </select>
+
+                    <select>
+                        <option>India</option>
+                        <option>United States</option>
+                        <option>United Kingdom</option>
+                        <option>Japan</option>
+                    </select>
+
+                </div>
+
+                <div class="footer-social">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
