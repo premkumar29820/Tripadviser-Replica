@@ -4,7 +4,7 @@
 }
 
 body {
-    font-family: "Gabarito", sans-serif;
+    font-family: "Mulish", sans-serif;
 }
 
 .navbar {
@@ -104,6 +104,7 @@ input[type="radio"] {
 }
 
 
+
 .options label {
     margin: 0 15px;
     cursor: pointer;
@@ -127,9 +128,8 @@ input[type="radio"] {
 #Hotels:checked~.options label[for="Hotels"],
 #Restaurants:checked~.options label[for="Restaurants"],
 #Airport:checked~.options label[for="Airport"] {
-    text-decoration: underline solid black 2px;
-
-}
+  text-decoration: underline solid black 2px;
+} 
 
 .categories__search {
     padding: 5px;
@@ -542,7 +542,7 @@ input[type="radio"] {
 }
 
 .footer-links a:hover {
-    color: #3376e1;
+    color: #033e1a;;
 }
 
 .footer-text {
