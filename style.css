@@ -1,6 +1,7 @@
 * {
     padding: 0px;
     margin: 0px;
+    box-sizing: border-box;
 }
 
 body {
@@ -16,7 +17,7 @@ body {
     position: sticky;
     top: 0;
     background-color: white;
-    z-index: 1;
+    z-index: 10;
 }
 
 .navbar-s1 {
@@ -33,7 +34,6 @@ body {
     display: flex;
     gap: 10px;
     align-items: center;
-
 }
 
 .navbar-s1__logo {
@@ -77,7 +77,7 @@ body {
     color: #033e1a;
 }
 
-/*categories*/
+/* categories */
 .categories {
     gap: 10px;
     padding: 10px;
@@ -103,8 +103,6 @@ input[type="radio"] {
     margin-top: 20px;
 }
 
-
-
 .options label {
     margin: 0 15px;
     cursor: pointer;
@@ -114,22 +112,21 @@ input[type="radio"] {
 }
 
 /* Show answer */
-#Search:checked~#Search-answer,
-#Things:checked~#Things-answer,
-#Hotels:checked~#Hotels-answer,
-#Restaurants:checked~#Restaurants-answer,
-#Airport:checked~#Airport-answer {
+#Search:checked ~ #Search-answer,
+#Things:checked ~ #Things-answer,
+#Hotels:checked ~ #Hotels-answer,
+#Restaurants:checked ~ #Restaurants-answer,
+#Airport:checked ~ #Airport-answer {
     display: block;
 }
 
-/* Style selected option */
-#Search:checked~.options label[for="Search"],
-#Things:checked~.options label[for="Things"],
-#Hotels:checked~.options label[for="Hotels"],
-#Restaurants:checked~.options label[for="Restaurants"],
-#Airport:checked~.options label[for="Airport"] {
-  text-decoration: underline solid black 2px;
-} 
+#Search:checked ~ .options label[for="Search"],
+#Things:checked ~ .options label[for="Things"],
+#Hotels:checked ~ .options label[for="Hotels"],
+#Restaurants:checked ~ .options label[for="Restaurants"],
+#Airport:checked ~ .options label[for="Airport"] {
+    text-decoration: underline solid black 2px;
+}
 
 .categories__search {
     padding: 5px;
@@ -189,6 +186,7 @@ input[type="radio"] {
     color: black;
 }
 
+/* banner */
 .banner {
     display: flex;
     gap: 20px;
@@ -208,42 +206,55 @@ input[type="radio"] {
     padding: 10px;
     padding-left: 20px;
     position: relative;
-
+    width: 60%;
+    height: 100%;
 }
 
 .banner-image img {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     border-radius: 20px;
+    object-fit: cover;
+    opacity: 0;
+    animation: slideshow 9s infinite;
 }
 
-.banner-content {
-    width: 45%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 40px;
+.banner-image img:nth-of-type(1) {
+    animation-delay: 0s;
+}
+
+.banner-image img:nth-of-type(2) {
+    animation-delay: 3s;
+}
+
+.banner-image img:nth-of-type(3) {
+    animation-delay: 6s;
+}
+
+@keyframes slideshow {
+    0%, 33% {
+        opacity: 1;
+    }
+    34%, 100% {
+        opacity: 0;
+    }
 }
 
 .banner-image h4 {
-    position: relative;
+    position: absolute;
+    bottom: 12%;
+    left: 20px;
+    z-index: 1;
     background-color: rgb(3, 242, 7);
     color: black;
     border: solid black 2px;
     border-radius: 20px;
     width: fit-content;
-    bottom: 15%;
-    margin: 10px;
+    margin: 5px;
     padding: 5px;
-
-}
-
-.banner-image__text h4 {
-    position: absolute;
-
 }
 
 .banner-divider {
@@ -257,12 +268,11 @@ input[type="radio"] {
     text-align: center;
     margin-top: 70px;
     margin-left: 15px;
-
 }
 
 .banner-text h2 {
     font-size: 50px;
-    font-size: bold;
+    font-weight: bold;
 }
 
 .banner-text p {
@@ -278,8 +288,10 @@ input[type="radio"] {
     margin-top: 10px;
     border-radius: 20px;
     font-weight: bold;
+    cursor: pointer;
 }
 
+/* interest */
 .interest h1 {
     margin-left: 150px;
     margin-top: 50px;
@@ -303,7 +315,6 @@ input[type="radio"] {
     flex-grow: 1;
     position: relative;
     padding: 5px;
-
 }
 
 .interest__cat img {
@@ -311,16 +322,15 @@ input[type="radio"] {
     height: 90%;
     border-radius: 10px;
     cursor: pointer;
-
+    display: block;
 }
 
 .interest__cat h2 {
     position: absolute;
-    bottom: 50pX;
+    bottom: 50px;
     left: 30px;
     color: white;
     font-size: 35px;
-
 }
 
 .interest__cat img:hover {
@@ -329,6 +339,7 @@ input[type="radio"] {
     box-shadow: rgba(0, 0, 0, 0.15) 0px 15px 25px, rgba(0, 0, 0, 0.05) 0px 5px 10px;
 }
 
+/* chennai section */
 .chennai-title h1 {
     margin-left: 150px;
     margin-top: 50px;
@@ -346,32 +357,30 @@ input[type="radio"] {
     justify-content: space-between;
     margin: 20px 140px;
     cursor: pointer;
-
 }
 
 .card {
-    flex-basis: 10%;
-    padding: 20px;
-    margin-bottom: 12px;
-    flex-grow: 1;
-    margin: 10px;
+    width: 300px;
+    height: 400px;
     padding: 10px;
     position: relative;
     border: solid transparent 2px;
     border-radius: 10px;
-    box-shadow: inset;
     background: #f9f4f4;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
 .card h3 {
     font-size: 16px;
+    margin-top: 8px;
 }
 
 .card img {
     width: 100%;
     height: 75%;
     cursor: pointer;
+    border-radius: 6px;
+    display: block;
 }
 
 .card:hover {
@@ -383,16 +392,16 @@ input[type="radio"] {
 .rating {
     display: flex;
     align-items: center;
-
+    gap: 5px;
 }
 
 .card h4 {
     font-size: 14px;
+    margin-top: 5px;
 }
 
 .star {
     color: #00D352;
-    margin-bottom: 5px;
 }
 
 .heart {
@@ -412,6 +421,7 @@ input[type="radio"] {
     color: red;
 }
 
+/* donate */
 .donate-container {
     display: flex;
     gap: 20px;
@@ -430,34 +440,34 @@ input[type="radio"] {
     padding: 10px;
     padding-left: 20px;
     position: relative;
-
+    width: 50%;
 }
 
 .donate-image img {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     width: 100%;
     height: 100%;
     border-radius: 20px;
+    object-fit: cover;
+    display: block;
 }
 
 .donate-title {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 10px;
 }
 
 .donate-text {
-    width: 40%;
-    margin-top: 80px;
+    width: 50%;
+    margin-top: 40px;
     margin-left: 15px;
     text-align: center;
 }
 
 .donate-text h2 {
     font-size: 40px;
-    font-size: bold;
+    font-weight: bold;
     margin-bottom: 10px;
 }
 
@@ -467,15 +477,16 @@ input[type="radio"] {
 
 .donate-button {
     background-color: #033e1a;
-    ;
     color: white;
     border: solid black 1px;
     padding: 10px 15px;
     margin-top: 20px;
     border-radius: 25px;
     font-weight: bold;
+    cursor: pointer;
 }
 
+/* footer */
 .footer {
     display: block;
     width: 100%;
@@ -486,8 +497,13 @@ input[type="radio"] {
 
 .footer-one {
     display: flex;
+    flex-wrap: wrap;
     gap: 30px;
     margin: 20px;
+}
+
+.footer-one > div {
+    flex: 1 1 180px;
 }
 
 .footer-one a {
@@ -503,7 +519,7 @@ input[type="radio"] {
     font-weight: bold;
 }
 
-.footer-one P:hover {
+.footer-one p:hover {
     text-decoration: underline;
 }
 
@@ -520,42 +536,74 @@ input[type="radio"] {
     justify-content: space-between;
     align-items: center;
     margin-top: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0 20px;
+}
 
+.footer-left {
+    flex: 1 1 320px;
+}
+
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex: 0 0 auto;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .footer-tripadviser {
-    position: relative;
-    margin-left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-tripadviser img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .footer-tripadviser h4 {
-    position: absolute;
-    bottom: 20px;
-    left: 80px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
 }
 
 .footer-links a {
-    padding-left: 20px;
     text-decoration: none;
     color: #000;
     font-weight: bold;
 }
 
 .footer-links a:hover {
-    color: #033e1a;;
+    color: #033e1a;
 }
 
 .footer-text {
     margin-top: 10px;
-    margin-left: 20px;
+    max-width: 500px;
 }
-
 
 .footer-select {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 20px;
-    margin-left: 20px;
+    justify-content: flex-end;
 }
 
 .footer-select select {
@@ -569,481 +617,406 @@ input[type="radio"] {
 
 .footer-social {
     display: flex;
-    gap: 10px;
+    gap: 5px;
+    justify-content: flex-end;
 }
 
 .footer-social a {
     color: #222;
     font-size: 26px;
-    margin-left: 15px;
 }
 
-/* Media Qureies */
+/* ==========================
+   TABLET VIEW
+========================== */
 
-@media screen and (max-width:800px) {
-    body {
-        font-size: 12px;
-    }
+@media screen  (min-width:769px) and (max-width:1024px){
 
-    .navbar {
-        width: 100%;
-        font-size: 8px;
-    }
+/* Navbar */
+.navbar{
+    padding:15px 20px;
+    justify-content:space-between;
+}
 
-    .categories__s1 h1 {
-        font-size: 45px;
-    }
+.navbar-s2{
+    gap:5px;
+}
 
-    .categories__search {
-        width: 100%;
-        margin-left: 5px;
+.navbar-s2 h3{
+    font-size:14px;
+    padding:8px;
+}
 
-    }
+/* Search */
 
-    .options {
-        font-size: 50px;
+.categories__search{
+    width:90%;
+    margin:20px auto;
+}
 
-    }
+/* Banner */
 
-    .banner {
-        width: 100%;
-        height: 70%;
-    }
+.banner{
+    width:95%;
+    height:auto;
+    flex-direction:column;
+    padding:20px;
+}
 
-    .banner-text h2 {
-        font-size: 30px;
-        margin-right: 40px;
+.banner-image{
+    width:100%;
+    height:350px;
+    padding:0;
+}
 
-    }
+.banner-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
 
-    .banner-text p {
-        font-size: 16px;
-        margin-right: 40px;
-    }
+.banner-image h4{
+    bottom:15px;
+    left:15px;
+}
 
-    .banner-text button {
-        margin-right: 50px;
-    }
+.banner-divider{
+    display:none;
+}
 
-    .interest__cat img {
-        width: 200px;
-    }
+.banner-text{
+    width:100%;
+    margin:20px 0 0;
+    text-align:center;
+}
 
-    .interest h1 {
-        font-size: 40px;
-        text-align: center;
-        margin-left: 10px;
-    }
+.banner-text h2{
+    font-size:36px;
+}
 
-    .interest p {
-        font-size: 30px;
-        text-align: center;
-        margin-left: 10px;
-    }
+.banner-text p{
+    font-size:18px;
+}
 
-    .interest__cat h2 {
-        font-size: 25px;
-        top: 10px;
-    }
+/* Interest */
 
-    .chennai h1 {
-        font-size: 40px;
-        text-align: center;
-        margin-left: 10px;
-    }
+.interest h1,
+.interest p,
+.chennai-title h1,
+.chennai-title p{
+    margin-left:30px;
+}
 
-    .chennai p {
-        font-size: 30px;
-        text-align: center;
-        margin-left: 10px;
-    }
+.interest-container{
+    margin:30px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
 
-    .rating p {
-        font-size: 14px;
-    }
+/* Cards */
 
-    .card h3 {
-        font-size: 12px;
-    }
+.card-container{
+    margin:30px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
 
-    .card h4 {
-        font-size: 10px;
-    }
+.card{
+    width:100%;
+}
 
-    .card img {
-        width: 100%;
-        height: 70%;
-    }
+/* Donate */
 
+.donate-container{
+    width:95%;
+    height:auto;
+}
 
-
-    .donate-text p {
-        font-size: 12px;
-        margin-right: 40px;
-        margin-bottom: 10px;
-    }
-
-    .donate-text h2 {
-        font-size: 20px;
-        margin-right: 40px;
-        margin-bottom: 10px;
-    }
-
-    .donate-text button {
-        margin-right: 50px;
-        margin-bottom: 5px;
-
-    }
-
-    .donate-container {
-        width: 100%;
-        height: 70%;
-    }
-
+.donate-text h2{
+    font-size:32px;
+}
+/* --- footer: stack everything and centre it --- */
     .footer {
         width: 100%;
-
     }
-
+ 
     .footer-one {
         flex-direction: column;
         text-align: center;
-
+        margin: 20px;
     }
-
-    .footer-links {
-        margin-left: 5%;
+ 
+    .footer-one > div {
+        flex-basis: auto;
+    }
+ 
+    .footer-two {
+        flex-direction: column;
+        align-items: center;
         text-align: center;
+        padding: 0 10px;
     }
-
-    .footer-tripadviser img {
-        width: 8%;
+ 
+    .footer-left {
+        flex-basis: auto;
+        width: 100%;
     }
-
-
+ 
+    .footer-logo,
+    .footer-tripadviser,
+    .footer-links {
+        justify-content: center;
+        width: 100%;
+    }
+ 
     .footer-text {
         text-align: center;
         font-size: 12px;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
     }
-
-    .footer-select select {
-        display: none;
-
+ 
+    .footer-right {
+        align-items: center;
+        width: 100%;
     }
-
+ 
+    .footer-select,
+    .footer-social {
+        justify-content: center;
+    }
+ 
+    .footer-select select,
     .footer-social a {
         display: none;
     }
-
 }
 
-@media screen and (max-width:600px) {
-    body {
-        font-size: 12px;
-    }
+/* ==========================
+   MOBILE VIEW
+========================== */
 
-    .navbar {
-        width: 100%;
-        font-size: 8px;
-    }
+@media screen and (max-width:767px){
 
-    .categories__s1 h1 {
-        font-size: 45px;
-    }
+/* Navbar */
 
-    .categories__search {
-        width: 100%;
-        margin-left: 5px;
+.navbar{
+    flex-direction:column;
+    gap:15px;
+    padding:15px;
+}
 
-    }
+.navbar-s1{
+    width:100%;
+    justify-content:center;
+}
 
-    .options {
-        font-size: 50px;
-    }
+.navbar-s2{
+    flex-wrap:wrap;
+    justify-content:center;
+}
 
-    .banner {
-        width: 100%;
-        height: 60%;
-    }
+.navbar-s2 h3{
+    font-size:13px;
+    padding:8px;
+}
 
-    .banner-image img {
-        width: 100%;
+/* Categories */
 
-    }
+.answer{
+    font-size:18px;
+}
 
-    .banner-text h2 {
-        font-size: 25px;
-    }
+.options{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+}
 
-    .banner-text p {
-        font-size: 13px;
-    }
+.options label{
+    margin:0;
+    font-size:14px;
+}
 
-    .interest__cat img {
-        width: 250px;
+/* Search */
 
-    }
+.categories__search{
+    width:95%;
+    margin:20px auto;
+}
 
-    .interest h1 {
-        font-size: 40px;
-        text-align: center;
-        margin-left: 10px;
-    }
+.categories__search input{
+    font-size:14px;
+}
 
-    .interest p {
-        font-size: 30px;
-        text-align: center;
-        margin-left: 10px;
-    }
+.categories__b1,
+.categories__b2{
+    padding:8px 12px;
+    font-size:12px;
+}
 
-    .interest__cat h2 {
-        font-size: 25px;
-        top: 10px;
-    }
+/* Banner */
 
-    .chennai h1 {
-        font-size: 40px;
-        text-align: center;
-        margin-left: 10px;
-    }
+.banner{
+    width:95%;
+    height:auto;
+    flex-direction:column;
+    padding:15px;
+}
 
-    .chennai p {
-        font-size: 30px;
-        text-align: center;
-        margin-left: 10px;
-    }
+.banner-image{
+    width:100%;
+    height:220px;
+    padding:0;
+}
 
-    .rating p {
-        font-size: 14px;
-    }
+.banner-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
 
-    .card h3 {
-        font-size: 12px;
-    }
+.banner-image h4{
+    bottom:10px;
+    left:10px;
+    font-size:12px;
+}
 
-    .card h4 {
-        font-size: 10px;
-    }
+.banner-divider{
+    display:none;
+}
 
-    .card img {
-        width: 100%;
-        height: 70%;
-    }
+.banner-text{
+    width:100%;
+    margin:20px 0 0;
+}
 
+.banner-text h2{
+    font-size:26px;
+}
 
-    .donate-text img {
-        width: 50%;
+.banner-text p{
+    font-size:15px;
+}
 
-    }
+.banner-button{
+    width:100%;
+}
 
-    .donate-text p {
-        font-size: 12px;
-        margin-right: 40px;
+/* Interest */
 
-    }
+.interest h1,
+.interest p,
+.chennai-title h1,
+.chennai-title p{
+    margin-left:20px;
+}
 
-    .donate-text h2 {
-        font-size: 20px;
-        margin-right: 40px;
-    }
+.interest-container{
+    margin:20px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+}
 
-    .donate-text button {
-        margin-right: 50px;
-        margin-bottom: 5px;
-    }
+.interest__cat h2{
+    font-size:50px;
+    left:20px;
+    bottom: 15%;
+}
 
+/* Cards */
 
-    .donate-container {
-        width: 100%;
-        height: 70%;
-    }
+.card-container{
+    margin:20px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+}
 
+.card{
+    width:100%;
+}
+
+/* Donate */
+
+.donate-container{
+    width:95%;
+    height:auto;
+    flex-direction:column;
+}
+
+.donate-image,
+.donate-text{
+    width:100%;
+}
+
+.donate-text{
+    margin:20px 0 0;
+}
+
+.donate-text h2{
+    font-size:26px;
+}
+
+/* --- footer: stack everything and centre it --- */
     .footer {
         width: 100%;
-
-
     }
-
+ 
     .footer-one {
         flex-direction: column;
         text-align: center;
-
+        margin: 20px;
     }
-
-    .footer-links {
-        margin-left: 5%;
-        text-align: center;
+ 
+    .footer-one > div {
+        flex-basis: auto;
     }
-
-    .footer-text {
-        text-align: center;
-        font-size: 12px;
-    }
-
-    .footer-select select {
-        display: none;
-
-    }
-
-    .footer-social a {
-        display: none;
-    }
-
-}
-
-@media screen and (max-width:800px) {
-    body {
-        font-size: 12px;
-    }
-
-    .navbar {
-        width: 100%;
-        font-size: 8px;
-    }
-
-    .categories__s1 h1 {
-        font-size: 45px;
-    }
-
-    .categories__search {
-        width: 100%;
-        margin-left: 5px;
-
-    }
-
-    .options {
-        font-size: 50px;
-
-    }
-
-    .banner {
-        width: 100%;
-        height: 70%;
-    }
-
-    .banner-text h2 {
-        font-size: 30px;
-        margin-right: 40px;
-
-    }
-
-    .banner-text p {
-        font-size: 16px;
-        margin-right: 40px;
-    }
-
-    .banner-text button {
-        margin-right: 50px;
-    }
-
-    .interest__cat img {
-        width: 200px;
-    }
-
-    .interest h1 {
-        font-size: 40px;
-        text-align: center;
-        margin-left: 10px;
-    }
-
-    .interest p {
-        font-size: 30px;
-        text-align: center;
-        margin-left: 10px;
-    }
-
-    .interest__cat h2 {
-        font-size: 25px;
-        top: 10px;
-    }
-
-    .chennai h1 {
-        font-size: 40px;
-        text-align: center;
-        margin-left: 10px;
-    }
-
-    .chennai p {
-        font-size: 30px;
-        text-align: center;
-        margin-left: 10px;
-    }
-
-    .rating p {
-        font-size: 12px;
-    }
-
-    .card h3 {
-        font-size: 10px;
-    }
-
-    .card h4 {
-        font-size: 8px;
-    }
-
-    .card img {
-        width: 100%;
-        height: 70%;
-    }
-
-
-
-    .donate-text p {
-        font-size: 12px;
-        margin-right: 40px;
-        margin-bottom: 10px;
-    }
-
-    .donate-text h2 {
-        font-size: 20px;
-        margin-right: 40px;
-        margin-bottom: 10px;
-    }
-
-    .donate-text button {
-        margin-right: 50px;
-        margin-bottom: 5px;
-
-    }
-
-    .donate-container {
-        width: 100%;
-        height: 70%;
-    }
-
-    .footer {
-        width: 100%;
-
-    }
-
-    .footer-one {
+ 
+    .footer-two {
         flex-direction: column;
+        align-items: center;
         text-align: center;
-
+        padding: 0 10px;
     }
-
+ 
+    .footer-left {
+        flex-basis: auto;
+        width: 100%;
+    }
+ 
+    .footer-logo,
+    .footer-tripadviser,
     .footer-links {
-        margin-left: 5%;
-        text-align: center;
+        justify-content: center;
+        width: 100%;
     }
-
-    .footer-tripadviser img {
-        width: 8%;
-    }
-
-
+ 
     .footer-text {
         text-align: center;
         font-size: 12px;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
     }
-
-    .footer-select select {
-        display: none;
-
+ 
+    .footer-right {
+        align-items: center;
+        width: 100%;
     }
-
+ 
+    .footer-select,
+    .footer-social {
+        justify-content: center;
+    }
+ 
+    .footer-select select,
     .footer-social a {
         display: none;
     }
-
 }
